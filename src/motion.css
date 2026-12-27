@@ -1,0 +1,840 @@
+/* Scroll timeline. --enter follows arrival, --pass follows traversal. */
+main {
+  overflow: clip;
+}
+.reading {
+  position: fixed;
+  left: 0;
+  top: calc(var(--header) - 2px);
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--flare);
+  z-index: 23;
+  pointer-events: none;
+}
+.journey {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 10;
+  pointer-events: none;
+  color: var(--flare);
+}
+.engine {
+  animation: thruster 0.21s infinite alternate;
+}
+@keyframes thruster {
+  to {
+    transform: scaleY(1.38);
+  }
+}
+.hero {
+  min-height: max(690px, 100svh);
+  height: auto;
+  max-height: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header) + 15px) 0 94px;
+  background: radial-gradient(ellipse 44% 49% at 76% 50%, #ff97381e, transparent), var(--bg);
+}
+[data-theme='dark'] .hero {
+  background: radial-gradient(ellipse 49% 64% at 76% 52%, #41305c, transparent), var(--bg);
+}
+.intro {
+  position: relative;
+  top: auto;
+  transform: none;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+}
+.headline {
+  max-width: none;
+  z-index: 1;
+  translate: 0 calc(var(--exit, 0) * -70px);
+}
+.headline > * {
+  animation: unmask 0.85s 0.68s backwards cubic-bezier(0.2, 0.8, 0.28, 1);
+}
+.headline h1 {
+  animation-delay: 0.76s;
+}
+.headline p {
+  animation-delay: 0.88s;
+}
+.headline .buttons {
+  animation-delay: 0.98s;
+}
+@keyframes unmask {
+  from {
+    clip-path: inset(0 0 100%);
+    transform: translateY(28px);
+  }
+  to {
+    clip-path: inset(-12px -12px -12px);
+  }
+}
+.planetWrap {
+  width: 121%;
+  margin-left: -8%;
+  position: relative;
+  pointer-events: auto;
+  transform: translateY(calc(var(--exit, 0) * 12%));
+  animation: orbitArrival 1.55s 0.4s cubic-bezier(0.2, 0.7, 0.26, 1) backwards;
+}
+@keyframes orbitArrival {
+  from {
+    scale: 0.22;
+    rotate: -49deg;
+    opacity: 0;
+  }
+}
+.planetBody {
+  position: relative;
+  aspect-ratio: 780/665;
+}
+.dish,
+.planetBackup {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.dish:active {
+  cursor: grabbing;
+}
+.planetBackup {
+  pointer-events: none;
+  rotate: -22deg;
+}
+.dish[data-ready] + .planetBackup {
+  display: none;
+}
+.planetBackup:before,
+.planetBackup:after {
+  content: '';
+  position: absolute;
+  border-radius: 100%;
+}
+.planetBackup:before {
+  inset: 20% 25%;
+  background:
+    radial-gradient(circle at 20% 10%, #ffdd7699, transparent 60%, #60123aa6),
+    repeating-linear-gradient(#ff4d20 0 5px, #ff7120 5px 8px);
+}
+.planetBackup:after {
+  inset: 37% 9%;
+  border: 12px double;
+  border-top-color: transparent;
+}
+.dragHelp,
+.secret {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+  font: 500 0.76rem Plex;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dragHelp svg {
+  animation: drag 3s ease-in-out infinite;
+}
+@keyframes drag {
+  50% {
+    transform: translateX(-6px) rotate(-23deg);
+  }
+}
+.secret {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 24px;
+  border-radius: 50px;
+  bottom: 0;
+}
+.spaceDust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.52;
+}
+.spaceDust i {
+  position: absolute;
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--flare), transparent);
+  rotate: -28deg;
+  animation: shoot 8s linear infinite;
+}
+@keyframes shoot {
+  0% {
+    translate: 250px -130px;
+    opacity: 0;
+  }
+  9% {
+    opacity: 1;
+  }
+  18%,
+  100% {
+    translate: -260px 140px;
+    opacity: 0;
+  }
+}
+.base {
+  bottom: 0;
+  height: 85px;
+  border-top: 1px solid var(--line);
+}
+.play {
+  border-color: var(--line);
+}
+.receiver {
+  --ink: #fff4df;
+  --accent: #ff9860;
+  --bg: #101b32;
+}
+.presets {
+  font-size: 0.73rem;
+}
+
+/* Project deck */
+#projects {
+  padding-bottom: clamp(118px, 12vw, 200px);
+}
+#projects h2 {
+  transform-origin: 0 100%;
+  transform: skewX(calc((1 - var(--enter, 1)) * -23deg))
+    translateX(calc((var(--enter, 1) - 1) * 50%));
+}
+.cards {
+  gap: clamp(16px, 2vw, 32px);
+  perspective: 1600px;
+}
+.card {
+  --paper: var(--bg);
+  --tint: #ff703e;
+  --rest: calc(1 - var(--enter, 1));
+  --mx: 0;
+  --my: 0;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 3px 5px 0 var(--ink);
+  transform: translate(calc(var(--rest) * var(--side) * -58%), calc(var(--rest) * 21%))
+    rotate(calc(var(--rest) * var(--side) * 18deg)) rotateY(calc(var(--mx) * 13deg))
+    rotateX(calc(var(--my) * -10deg));
+  transition:
+    box-shadow 0.35s,
+    transform 0.12s ease-out;
+}
+.card:nth-child(2) {
+  --tint: #b7a5ff;
+}
+.card:nth-child(3) {
+  --tint: #68deb5;
+}
+.card:hover {
+  box-shadow: 6px 9px 0 var(--ink);
+  z-index: 1;
+}
+.card:focus-within {
+  z-index: 2;
+  --rest: 0;
+}
+.cardCopy {
+  padding: clamp(15px, 1.9vw, 30px);
+}
+.art {
+  position: relative;
+  aspect-ratio: 1.18;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--ink);
+  perspective: 900px;
+  background: var(--surface);
+}
+.cover,
+.live {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.cover {
+  background-color: var(--tint);
+  background-image: radial-gradient(#13193539 0.75px, transparent 1px);
+  background-size: 6px 6px;
+  transition: transform 0.6s cubic-bezier(0.18, 0.65, 0.25, 1);
+}
+.cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at calc(50% + var(--mx) * 100%) calc(50% + var(--my) * 100%),
+    #fff3,
+    transparent 55%
+  );
+  opacity: 0;
+}
+.card:hover .cover:after {
+  opacity: 1;
+}
+.cover svg {
+  width: 100%;
+  height: 100%;
+  transform: scale(0.93) translate(calc(var(--mx) * 18px), calc(var(--my) * 14px));
+  transition: transform 0.2s ease-out;
+}
+.card:hover .cover svg {
+  scale: 1.06;
+}
+.flip {
+  position: absolute;
+  bottom: 11px;
+  right: 11px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 40px;
+  background: #10192c;
+  color: #fff4df;
+  border: 1px solid #fff4df70;
+  padding: 9px 13px;
+  font-size: 0.8rem;
+  font-weight: 680;
+}
+.flip:hover {
+  color: #10192c;
+  background: #fff4df;
+}
+.flipped .cover {
+  transform: rotateY(-180deg);
+}
+.flipped .live {
+  animation: turn 0.6s ease-out;
+  overflow: auto;
+  background: var(--surface);
+  bottom: 50px;
+}
+@keyframes turn {
+  from {
+    transform: rotateY(180deg);
+  }
+}
+.live .demo {
+  background: none;
+  padding: 18px;
+  border: 0;
+}
+.live .demo :is(p, label, output, button) {
+  font-size: 0.89rem;
+  margin-block: 5px;
+  line-height: 1.36;
+}
+.live .demo input {
+  margin: 5px 0;
+}
+.live .demo .choices {
+  margin: 6px 0;
+}
+.live .choices button {
+  padding: 6px;
+}
+.live .demo output {
+  font-size: 0.83rem;
+}
+.column {
+  animation: rise 3s infinite alternate ease-in-out;
+}
+.layer {
+  animation: stack 3s ease-in-out infinite alternate;
+}
+.route {
+  stroke-dasharray: 26 13;
+  animation: flow 5s linear infinite;
+}
+.card:nth-child(2) .route {
+  stroke-dasharray: 25 90;
+}
+.card:not(.in-frame) .cover * {
+  animation-play-state: paused;
+}
+@keyframes rise {
+  to {
+    transform: scaleY(0.69);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -460;
+  }
+}
+@keyframes stack {
+  from {
+    transform: translateY(var(--dist));
+  }
+  to {
+    transform: translateY(calc(-1.6 * var(--dist)));
+  }
+}
+dialog[open] {
+  animation: lift 0.4s cubic-bezier(0.15, 0.72, 0.3, 1);
+}
+@keyframes lift {
+  from {
+    transform: translateY(90px) rotate(-4deg) scale(0.83);
+    opacity: 0.1;
+  }
+}
+
+/* Waves at the edge of the instrument panel */
+#research,
+#lab {
+  border: none;
+  position: relative;
+}
+#research:before,
+#lab:after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: -15%;
+  width: 130%;
+  height: clamp(30px, 5vw, 95px);
+  background: inherit;
+  border-radius: 60% 40% 0 0 /100% 100% 0 0;
+  animation: horizon 8s ease-in-out infinite alternate;
+}
+@keyframes horizon {
+  to {
+    translate: 7% 0;
+    border-radius: 32% 68% 0 0/100% 100% 0 0;
+  }
+}
+#research {
+  background: #091529;
+}
+#research .section {
+  background-image:
+    linear-gradient(#7b9cf509 1px, transparent 1px),
+    linear-gradient(90deg, #7b9cf509 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+#research h2 {
+  clip-path: inset(0 calc((1 - var(--enter, 1)) * 100%) 0 0);
+}
+#research .chart {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 32px 48px #01021044;
+  transform: perspective(1000px) rotateX(calc((1 - var(--enter, 1)) * 38deg));
+  transform-origin: top;
+}
+.chart .track i {
+  transform: scaleX(clamp(0, var(--enter, 1) * 2 - var(--n) * 0.18, 1));
+  transition: background 0.3s;
+}
+.chart p[aria-live] {
+  animation: unmask 0.45s;
+}
+.rotor {
+  position: relative;
+  overflow: hidden;
+}
+.specimen {
+  position: relative;
+}
+.specimen:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9bfadb23 10%,
+    #9bfadb9c 10.2%,
+    transparent 10.6%
+  );
+  transform: translateX(-12%);
+  pointer-events: none;
+}
+.in-frame > .specimen:after {
+  animation: scan 4s ease-in-out infinite;
+}
+@keyframes scan {
+  75%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Lab */
+#lab {
+  --ink: #fff2db;
+  --muted: #d6d4ee;
+  --accent: #fda371;
+  --line: #c1bbff55;
+  --bg: #090e26;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 70%, #462158, transparent 74%), linear-gradient(#091529, #14142d);
+}
+#lab:after {
+  bottom: auto;
+  top: calc(100% - 1px);
+  background: #14142d;
+  rotate: 180deg;
+}
+#lab .section {
+  padding-top: 84px;
+  max-width: 1120px;
+}
+.labTop,
+.labSwitch,
+.labControls,
+.labSwitch button,
+.labControls button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.labTop {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  transform: translateY(calc((1 - var(--enter, 1)) * 55px));
+}
+.labTop h2 {
+  margin-bottom: 0;
+  color: #d3c5ff;
+  font-size: clamp(4rem, 7.6vw, 8rem);
+  letter-spacing: -0.02em;
+}
+.labSwitch {
+  border: 1px solid var(--line);
+  border-radius: 44px;
+  padding: 5px;
+  gap: 4px;
+}
+.labSwitch button,
+.labControls button {
+  font-weight: 650;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 44px;
+  padding: 12px 18px;
+}
+.labSwitch svg,
+.labControls svg {
+  width: 19px;
+  height: 19px;
+}
+.labSwitch button[aria-pressed='true'],
+.labControls .solid {
+  background: #c6b8ff;
+  color: #111836;
+  border-color: transparent;
+}
+.labControls button[aria-pressed='true'] {
+  color: #ff9067;
+}
+.labPanel {
+  background: #0c1029;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 25px 85px #0004;
+  transform: scale(calc(0.78 + var(--enter, 1) * 0.22));
+}
+.screen {
+  position: relative;
+}
+.screen canvas {
+  width: 100%;
+  aspect-ratio: 2;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+.screen canvas.playing {
+  cursor: default;
+  touch-action: auto;
+}
+.screen span {
+  position: absolute;
+  top: 17px;
+  left: 18px;
+  font: 500 0.87rem Plex;
+  pointer-events: none;
+}
+.labControls {
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 15px;
+  border-top: 1px solid var(--line);
+}
+.labControls label {
+  flex: 1;
+  max-width: 30%;
+  font: 500 0.92rem Plex;
+}
+.labControls input {
+  padding: 0;
+  margin: 12px 0 0;
+  accent-color: #c6b8ff;
+}
+.labPanel p {
+  text-align: center;
+  margin: 0 8px 15px;
+  font-size: 0.94rem;
+}
+
+/* Biography, resume, skills and contact */
+#about {
+  padding-top: clamp(114px, 13vw, 222px);
+}
+.portraitLarge {
+  width: min(290px, 90%);
+  transform: rotate(calc((var(--pass, 0.5) - 0.5) * -26deg));
+  clip-path: circle(calc(var(--enter, 1) * 78%) at 50% 50%);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+#about .split > div + div {
+  transform: translateY(calc((0.5 - var(--pass, 0.5)) * 124px));
+}
+.history article {
+  transform: translateX(calc((var(--enter, 1) - 1) * 60%));
+}
+.history article + article {
+  transform: translateX(calc((1 - var(--enter, 1)) * 60%));
+}
+.history article svg {
+  rotate: calc((var(--enter, 1) - 1) * 240deg);
+}
+#skills h2 {
+  letter-spacing: calc(-0.02em + (1 - var(--enter, 1)) * 0.13em);
+}
+.toolkit article {
+  position: relative;
+  transform: translateY(calc((1 - var(--enter, 1)) * (40px + var(--row) * 45px)));
+}
+.toolkit article:before {
+  position: absolute;
+  content: '';
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--flare);
+  transform-origin: left;
+  transform: scaleX(clamp(0, var(--enter, 1) * 1.6 - var(--row) * 0.3, 1));
+}
+.toolkit.in-frame article svg {
+  animation: circuitTrace 4s linear infinite;
+  stroke-dasharray: 34 3;
+}
+@keyframes circuitTrace {
+  to {
+    stroke-dashoffset: 74;
+  }
+}
+.toolkit .tags li {
+  animation: chipin 0.42s calc(var(--n) * 55ms) backwards;
+}
+@keyframes chipin {
+  from {
+    transform: translateY(10px) rotateX(85deg);
+  }
+}
+.awards > div {
+  clip-path: inset(0 calc((1 - var(--enter, 1)) * 100%) 0 0);
+}
+.awards > div svg {
+  scale: calc(0.5 + var(--enter, 1) * 0.5);
+  rotate: calc((var(--enter, 1) - 1) * 180deg);
+}
+.resume {
+  transform: perspective(900px) rotateX(calc((1 - var(--enter, 1)) * 85deg));
+  transform-origin: top;
+}
+#contact {
+  background: linear-gradient(var(--bg), var(--surface));
+  border-top: 0;
+}
+#contact h2 {
+  transform-origin: left;
+  transform: scaleX(calc(0.5 + var(--enter, 1) * 0.5));
+}
+#contact form label {
+  transform: translateY(calc((1 - var(--enter, 1)) * var(--delay, 48px)));
+}
+#contact form label:nth-child(2) {
+  --delay: 105px;
+}
+#contact form label:nth-child(3) {
+  --delay: 155px;
+}
+.interference {
+  aspect-ratio: 510/150;
+  display: block;
+}
+@media (max-width: 1100px) {
+  .cardCopy h3 {
+    font-size: 1.36rem;
+  }
+  .art {
+    aspect-ratio: 1/1.2;
+  }
+  .live .demo {
+    padding: 11px;
+  }
+  .labControls button {
+    padding: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: calc(var(--header) + 26px) 0 87px;
+    min-height: 100svh;
+    justify-content: center;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .planetWrap {
+    width: min(114%, 500px);
+    align-self: center;
+    margin: 0;
+    padding-bottom: 14px;
+  }
+  .dragHelp {
+    bottom: 0;
+    font-size: 0.65rem;
+  }
+  .base {
+    height: 65px;
+  }
+  .headline {
+    width: 100%;
+  }
+  .card {
+    transform: translateY(calc(var(--rest) * 75px)) rotate(calc(var(--rest) * 8deg));
+    box-shadow: 3px 4px var(--ink);
+  }
+  .cards {
+    gap: 36px;
+  }
+  .cardCopy {
+    padding: 24px;
+  }
+  .cardCopy h3 {
+    font-size: 1.68rem;
+  }
+  .art {
+    aspect-ratio: 1.15;
+    min-height: 285px;
+  }
+  .live .demo {
+    padding: 17px;
+  }
+  .labSwitch button,
+  .labControls button {
+    padding: 10px;
+    gap: 6px;
+    font-size: 0.86rem;
+  }
+  .labControls {
+    gap: 9px;
+    padding: 12px 6px;
+  }
+  .labControls label {
+    max-width: 43%;
+    flex-basis: 43%;
+    font-size: 0.84rem;
+  }
+  .labControls input {
+    height: 24px;
+  }
+  .labControls .solid {
+    min-height: 42px;
+  }
+  .screen span {
+    top: 9px;
+    left: 12px;
+    font-size: 0.71rem;
+  }
+  .labPanel {
+    border-radius: 12px;
+  }
+  .labPanel p {
+    font-size: 0.85rem;
+  }
+  .portraitLarge {
+    width: 185px;
+  }
+  #about .split > div + div {
+    transform: none;
+  }
+}
+[data-calm] .journey,
+[data-calm] .spaceDust,
+[data-calm] .specimen:after {
+  display: none;
+}
+html[data-calm] *,
+html[data-calm] *:before,
+html[data-calm] *:after {
+  animation: none !important;
+}
+.flipped .cover {
+  visibility: hidden;
+  transition:
+    transform 0.6s,
+    visibility 0s 0.32s;
+}
+.play:has(span) {
+  border-radius: 30px;
+  width: auto;
+  gap: 4px;
+  padding: 0 12px;
+  font: 500 0.72rem Plex;
+}
+.export {
+  background: #161a39;
+  --bg: #161a39;
+  --ink: #fff3d9;
+  color: var(--ink);
+}
+.export img {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+  border: 1px solid #fff3;
+}
+.portraitLarge {
+  background: #ffdfbb;
+}
+@media (max-width: 400px) {
+  .radioControls,
+  .tune {
+    gap: 6px;
+  }
+  .radioControls:has(.play span) .equalizer {
+    display: none;
+  }
+  .play:has(span) {
+    padding: 0 7px;
+  }
+}
